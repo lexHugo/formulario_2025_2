@@ -1,0 +1,46 @@
+﻿
+@model formulario.Models.JugadorViewModel
+@{
+    ViewData["Title"] = "Formulario LOL";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Formulario para jugadores de LOL</h1>
+
+    <form asp-action="RegistrarJugador" asp-controller="Home" method="post">
+        <div>
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="Nombre" required />
+        </div>
+
+        <div>
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="Edad" required />
+        </div>
+
+        <div>
+            <label for="frecuencia">Frecuencia de juego:</label>
+            <select id="frecuencia" name="Frecuencia" required>
+                <option value="Diario">Diario</option>
+                <option value="Semanal">Semanal</option>
+                <option value="Mensual">Mensual</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="años">Años de juego:</label>
+            <input type="text" id="años" name="Años" required />
+        </div>
+
+        <div>
+            <button type="submit">Enviar</button>
+        </div>
+    </form>
+
+    @if (ViewData["mensaje"] != null)
+    {
+        <p style="margin-top:20px; font-weight:bold; color:green;">
+            @ViewData["mensaje"]
+        </p>
+    }
+</div>
